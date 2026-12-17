@@ -74,3 +74,73 @@
 | PaymentMethods | Способы оплаты |
 | OrderStatuses | Статусы заказов |
 | OrderTypes | Типы заказов |
+
+
+## ER-диаграмма
+
+```mermaid
+erDiagram
+    Customers ||--o{ Orders : customer
+    Employees ||--o{ Orders : employee
+    OrderTypes ||--o{ Orders : type
+    OrderStatuses ||--o{ Orders : status
+    PaymentMethods ||--o{ Orders : payment
+    Categories ||--o{ Products : category
+    Orders ||--o{ OrderItems : contains
+    Products ||--o{ OrderItems : product
+
+    Customers {
+        int Id PK
+        string Name
+        string Phone UK
+    }
+
+    Employees {
+        int Id PK
+        string Name
+    }
+
+    Categories {
+        int Id PK
+        string Name
+    }
+
+    Products {
+        int Id PK
+        int CategoryId FK
+        string Name
+        int Price
+    }
+
+    Orders {
+        int Id PK
+        datetime OrderDate
+        int CustomerId FK
+        int EmployeeId FK
+        int OrderTypeId FK
+        int OrderStatusId FK
+        int PaymentMethodId FK
+    }
+
+    OrderItems {
+        int OrderId PK, FK
+        int ProductId PK, FK
+        int Quantity
+        int UnitPrice
+    }
+
+    OrderTypes {
+        int Id PK
+        string Name
+    }
+
+    OrderStatuses {
+        int Id PK
+        string Name
+    }
+
+    PaymentMethods {
+        int Id PK
+        string Name
+    }
+```
