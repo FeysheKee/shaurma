@@ -19,7 +19,6 @@ public class LavashContext : DbContext
     {
         optionsBuilder.UseSqlite("Data Source=lavash.db");
     }
-
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<OrderItem>()
@@ -28,5 +27,45 @@ public class LavashContext : DbContext
         modelBuilder.Entity<Customer>()
             .HasIndex(x => x.Phone)
             .IsUnique();
+
+            modelBuilder.Entity<Order>()
+    .HasOne<Customer>()
+    .WithMany()
+    .HasForeignKey(x => x.CustomerId);
+
+modelBuilder.Entity<Order>()
+    .HasOne<Employee>()
+    .WithMany()
+    .HasForeignKey(x => x.EmployeeId);
+
+modelBuilder.Entity<Order>()
+    .HasOne<OrderType>()
+    .WithMany()
+    .HasForeignKey(x => x.OrderTypeId);
+
+modelBuilder.Entity<Order>()
+    .HasOne<OrderStatus>()
+    .WithMany()
+    .HasForeignKey(x => x.OrderStatusId);
+
+modelBuilder.Entity<Order>()
+    .HasOne<PaymentMethod>()
+    .WithMany()
+    .HasForeignKey(x => x.PaymentMethodId);
+
+    modelBuilder.Entity<Product>()
+    .HasOne<Category>()
+    .WithMany()
+    .HasForeignKey(x => x.CategoryId);
+
+modelBuilder.Entity<OrderItem>()
+    .HasOne<Order>()
+    .WithMany()
+    .HasForeignKey(x => x.OrderId);
+
+modelBuilder.Entity<OrderItem>()
+    .HasOne<Product>()
+    .WithMany()
+    .HasForeignKey(x => x.ProductId);
     }
 }
