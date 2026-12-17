@@ -28,7 +28,9 @@ public class LavashContext : DbContext
             .HasIndex(x => x.Phone)
             .IsUnique();
 
-            modelBuilder.Entity<Order>()
+//Связи товаров 
+
+modelBuilder.Entity<Order>()
     .HasOne<Customer>()
     .WithMany()
     .HasForeignKey(x => x.CustomerId);
@@ -53,7 +55,8 @@ modelBuilder.Entity<Order>()
     .WithMany()
     .HasForeignKey(x => x.PaymentMethodId);
 
-    modelBuilder.Entity<Product>()
+//Связи товаров и позиций заказа
+modelBuilder.Entity<Product>()
     .HasOne<Category>()
     .WithMany()
     .HasForeignKey(x => x.CategoryId);
